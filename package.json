@@ -1,0 +1,10 @@
+{
+  "name": "scrolling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "generate-sounds": "node scripts/generate-sounds-manifest.mjs"
+  }
+}

@@ -1,0 +1,314 @@
+:root {
+  color-scheme: light dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --tap-size: 48px;
+  --shadow-strong: 0 2px 18px rgba(0, 0, 0, 0.32);
+  --font-stack: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #111;
+  font-family: var(--font-stack);
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #111;
+}
+
+.start-screen {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(28px + var(--safe-top)) calc(24px + var(--safe-right)) calc(32px + var(--safe-bottom)) calc(24px + var(--safe-left));
+  cursor: pointer;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 71, 87, 0.8), transparent 30%),
+    radial-gradient(circle at 80% 22%, rgba(112, 161, 255, 0.78), transparent 33%),
+    linear-gradient(135deg, #141414 0%, #27272a 48%, #070707 100%);
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.app.started .start-screen {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.brand-lockup {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  transform: translateY(-2vh);
+}
+
+.app-kicker {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.start-screen h1 {
+  margin: 0;
+  font-size: clamp(2.35rem, 12vw, 4.8rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.start-note {
+  margin: 0 auto;
+  max-width: 28ch;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.feed {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+  overflow-anchor: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: #111;
+}
+
+.feed::-webkit-scrollbar {
+  display: none;
+}
+
+.feed-spacer {
+  height: 0;
+  pointer-events: none;
+  scroll-snap-align: none;
+  overflow-anchor: none;
+  flex: 0 0 auto;
+}
+
+.reel {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-anchor: none;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ui-color, #fff);
+  background: var(--reel-color, #111);
+}
+
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, var(--fade-strength, 0.26)), transparent);
+  z-index: 0;
+}
+
+.reel.light::after {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.14), transparent);
+}
+
+.reel-content {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: calc(18px + var(--safe-top)) calc(14px + var(--safe-right)) calc(20px + var(--safe-bottom)) calc(16px + var(--safe-left));
+  pointer-events: none;
+}
+
+.reel-caption {
+  position: absolute;
+  left: calc(16px + var(--safe-left));
+  right: calc(86px + var(--safe-right));
+  bottom: calc(24px + var(--safe-bottom));
+  display: grid;
+  gap: 4px;
+  max-width: 560px;
+  text-shadow: var(--caption-shadow, 0 2px 14px rgba(0, 0, 0, 0.38));
+}
+
+.reel.light .reel-caption {
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.32);
+}
+
+.color-line,
+.sound-line {
+  margin: 0;
+  font-size: clamp(0.98rem, 4vw, 1.15rem);
+  line-height: 1.18;
+  font-weight: 720;
+  letter-spacing: 0;
+}
+
+.name-line {
+  margin: 3px 0 2px;
+  font-size: clamp(1.1rem, 4.7vw, 1.35rem);
+  line-height: 1.12;
+  font-weight: 850;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.sound-line {
+  opacity: 0.88;
+  font-weight: 680;
+}
+
+.actions {
+  position: absolute;
+  z-index: 2;
+  right: calc(10px + var(--safe-right));
+  bottom: calc(76px + var(--safe-bottom));
+  display: grid;
+  gap: 15px;
+  width: 62px;
+  justify-items: center;
+  color: var(--ui-color, #fff);
+  pointer-events: auto;
+}
+
+.action-cluster {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+
+.action-button {
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--button-bg, rgba(0, 0, 0, 0.22));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(12px);
+}
+
+.reel.light .action-button {
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.action-button:active {
+  transform: scale(0.94);
+}
+
+.action-button svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.2));
+}
+
+.like-button.liked svg {
+  fill: #ff3040;
+  stroke: #ff3040;
+}
+
+.action-label {
+  min-height: 16px;
+  font-size: 0.74rem;
+  line-height: 1;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: var(--caption-shadow, 0 2px 12px rgba(0, 0, 0, 0.32));
+  white-space: nowrap;
+}
+
+.loading-reel {
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.74);
+  font-weight: 800;
+}
+
+.noscript {
+  position: fixed;
+  z-index: 30;
+  inset: auto 16px 16px;
+  margin: 0;
+  padding: 12px 14px;
+  color: #fff;
+  background: #111;
+  border-radius: 8px;
+}
+
+@media (min-width: 720px) {
+  .app {
+    max-width: 520px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 70px rgba(0, 0, 0, 0.4);
+  }
+
+  body {
+    background: #050505;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed {
+    scroll-behavior: auto;
+  }
+
+  .start-screen,
+  .action-button {
+    transition: none;
+  }
+}
